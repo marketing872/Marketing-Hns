@@ -1,0 +1,31 @@
+Tonalidad,Producto,Rol,Nombre,CMYK,HEX
+Pasteles,Vitamina D3,Principal,Amarillo mantequilla,C0 M10 Y50 K0,#FFE296
+Pasteles,Vitamina D3,Secundario,Durazno suave,C0 M25 Y40 K0,#FCC89E
+Pasteles,Vitamina D3,Acento,Miel,C0 M40 Y85 K0,#FAA94B
+Pasteles,Magnesio Glicinato,Principal,Lavanda,C25 M25 Y0 K0,#BDB9DC
+Pasteles,Magnesio Glicinato,Secundario,Lila niebla,C12 M12 Y0 K0,#DCDAED
+Pasteles,Magnesio Glicinato,Acento,Violeta medio,C55 M55 Y0 K0,#837EBA
+Pasteles,Omega-3,Principal,Coral pastel,C0 M40 Y35 K0,#F8AD9A
+Pasteles,Omega-3,Secundario,Rosa salmón,C0 M20 Y18 K0,#FCD4C6
+Pasteles,Omega-3,Acento,Coral,C0 M65 Y60 K0,#F47F6A
+Color predominante actual,Vitamina D3,Principal,Amarillo sol,C0 M25 Y90 K0,#FEC442
+Color predominante actual,Vitamina D3,Secundario,Naranja,C0 M55 Y100 K0,#F78F34
+Color predominante actual,Vitamina D3,Acento,Rojo-naranja (badge dosis),C0 M80 Y95 K0,#F1623B
+Color predominante actual,Magnesio Glicinato,Principal,Índigo profundo,C95 M100 Y15 K5,#483E82
+Color predominante actual,Magnesio Glicinato,Secundario,Violeta,C65 M68 Y5 K0,#756AA8
+Color predominante actual,Magnesio Glicinato,Acento,Celeste (badge mg),C43 M3 Y4 K0,#8CD0EB
+Color predominante actual,Omega-3,Principal,Rojo coral,C0 M85 Y90 K0,#F05740
+Color predominante actual,Omega-3,Secundario,Coral medio,C0 M65 Y70 K0,#F47F5E
+Color predominante actual,Omega-3,Acento,Amarillo limón (badge sabor),C0 M15 Y85 K0,#FFD64C
+Nueva propuesta · Botánico premium,Vitamina D3,Principal,Ámbar mostaza,C5 M40 Y100 K0,#EFA635
+Nueva propuesta · Botánico premium,Vitamina D3,Secundario,Terracota,C10 M65 Y85 K10,#CB7146
+Nueva propuesta · Botánico premium,Vitamina D3,Acento,Crema,C0 M5 Y20 K0,#FFF0D1
+Nueva propuesta · Botánico premium,Magnesio Glicinato,Principal,Ciruela,C55 M90 Y30 K20,#79426C
+Nueva propuesta · Botánico premium,Magnesio Glicinato,Secundario,Malva,C30 M50 Y10 K0,#B78EB2
+Nueva propuesta · Botánico premium,Magnesio Glicinato,Acento,Rosa empolvado,C0 M20 Y10 K0,#FCD5D3
+Nueva propuesta · Botánico premium,Omega-3,Principal,Azul petróleo,C90 M45 Y45 K30,#28636D
+Nueva propuesta · Botánico premium,Omega-3,Secundario,Turquesa océano,C70 M10 Y30 K0,#49B1B8
+Nueva propuesta · Botánico premium,Omega-3,Acento,Arena,C5 M10 Y25 K0,#F1E0C3
+Neutros,Toda la línea,Base,Blanco etiqueta,C0 M0 Y0 K0,#FFFFFF
+Neutros,Toda la línea,Base,Gris texto,C0 M0 Y0 K85,#565658
+Neutros,Toda la línea,Base,Negro enriquecido (tapas/fondos),C60 M40 Y40 K100,#242628
