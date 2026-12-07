@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Influencers HNS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo del equipo de marketing, directa y deportiva.
+   IDEA: la hoja de control de un preparador físico: cada atleta, su carga (canje) y su rendimiento (alcance).
+   PICTURE: el panel abre con el rendimiento por marca y el ranking de influencers con su nota.
+   COLOUR and TYPE: banda cobalto a todo el ancho, blanco, acento coral para el dinero; Barlow Condensed + Barlow.
+   LAYOUT: cabecera con pestañas; cifras clave, barras por marca y ranking; listas con detalle en diálogo. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0f1f);--panel:light-dark(#f2f4fb,#141a33);--ink:light-dark(#0e1226,#eef0fa);
+--muted:light-dark(#596080,#9aa1c0);--line:light-dark(#dfe3ef,#273058);--blue:light-dark(#2340ff,#7088ff);
+--band:light-dark(#2340ff,#1a2a9e);--coral:light-dark(#e8461f,#ff7a5c);--ok:light-dark(#0f7a4a,#4fd39a);--warn:light-dark(#a35b00,#ffb547);--bad:light-dark(#c0262d,#ff6b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:28px}h3{font-size:21px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;padding:18px max(5vw,16px) 0}
+header .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header p{margin:2px 0 0;opacity:.85;font-size:15px}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+.btn{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}.btn.ghost{background:transparent}
+header .btn{border-color:#ffffff55}header .btn:not(.pri){background:transparent;color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,tr:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn.del{color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:14px;color:var(--muted)}.warn{background:light-dark(#fff4e0,#3a2a0a);color:var(--ink);padding:10px 14px;border-radius:10px;font-size:14px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 26px}
+.kpi{background:var(--panel);border-radius:14px;padding:14px 16px}.kpi b{display:block;font:700 clamp(26px,3.4vw,36px) "Barlow Condensed",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:22px;background:var(--panel);border-radius:6px;overflow:hidden;display:flex}
+.bar .t i{display:block;height:100%;background:var(--blue)}.bar .v{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--panel)}
+.sub{display:block;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--panel)}
+.s-ex{background:light-dark(#d9f5e7,#123a29);color:var(--ok)}.s-bu{background:light-dark(#fff0d6,#3a2a0a);color:var(--warn)}.s-ba{background:light-dark(#ffe1e2,#3d1418);color:var(--bad)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+input,select,textarea{font:16px Barlow,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:72px;resize:vertical}.filters input{max-width:280px}.filters select{width:auto}
+label{display:block;font-size:14px;font-weight:600}label input,label select,label textarea{margin-top:4px;font-weight:400}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.form .full{grid-column:1/-1}
+dialog{border:0;border-radius:18px;padding:0;width:min(920px,96vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#0b0f1fb3}
+.dh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.db{padding:20px 22px}.df{position:sticky;bottom:0;background:var(--bg);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line)}
+.vid{background:var(--panel);border-radius:14px;padding:14px;margin-top:12px}
+.vid .form{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin-bottom:18px}
+.info div span{display:block;font-size:13px;color:var(--muted)}.info div{overflow-wrap:anywhere}
+.empty{background:var(--panel);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.mini div{background:var(--panel);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}.mini b{display:block;font-size:18px;color:var(--ink);white-space:nowrap}
+a{color:var(--blue)}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.stack td.n{text-align:start}.bar{grid-template-columns:6em minmax(0,1fr) auto}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div><h1>Seguimiento de influencers</h1><p>HNS · canjes, órdenes de compra Skualo y alcance de cada video</p></div>
+    <div class="acts"><button class="btn" id="bInf">+ Influencer</button><button class="btn pri" id="bCol">+ Colaboración</button></div>
+  </div>
+  <nav><a href="#panel" data-v="panel">Panel</a><a href="#influencers" data-v="influencers">Influencers</a><a href="#colaboraciones" data-v="colaboraciones">Colaboraciones</a></nav>
+</div></header>
+<main class="band"><div class="wrap">
+  <div id="status" class="warn" hidden></div>
+  <section id="v-panel"></section>
+  <section id="v-influencers" hidden></section>
+  <section id="v-colaboraciones" hidden></section>
+</div></main>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const MARCAS=["Dynutrition","BioTech USA","BPI Sports","BSN","ProSupps","Swanson","Nutriversum","Nature's Way","Nutrend","4Active","Global Nutrition"];
+const ESTADOS=["Acordada","OC emitida","Producto enviado","Publicada","Métricas cargadas","Cerrada"];
+const FORMATOS=["Reel","Story","Post","Carrusel","TikTok","YouTube"];
+const MET=[["vistas","Vistas / reproducciones"],["alcance","Alcance (cuentas)"],["impresiones","Impresiones"],["likes","Me gusta"],["comentarios","Comentarios"],["compartidos","Compartidos"],["guardados","Guardados"],["clics","Clics enlace / sticker"]];
+const S={inf:[],col:[]};let db=null,assets=null,downloads=null,live=false,draft=null;
+const $=s=>document.querySelector(s),dlg=$("#dlg");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=Number(String(v??"").replace(/[^\d.-]/g,""));return isFinite(n)?n:0};
+const fN=n=>n==null?"—":new Intl.NumberFormat("es-CL",{maximumFractionDigits:0}).format(n);
+const fK=n=>n==null?"—":n>=1e6?(n/1e6).toLocaleString("es-CL",{maximumFractionDigits:1})+" M":n>=1e4?Math.round(n/1e3).toLocaleString("es-CL")+" mil":fN(n);
+const fC=n=>n==null?"—":"$"+fN(n);
+const fP=n=>n==null?"—":(n*100).toLocaleString("es-CL",{maximumFractionDigits:1})+"%";
+const fD=s=>{if(!s)return"—";const[y,m,d]=s.split("-");return d+"-"+m+"-"+y};
+const hoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+const ig=h=>String(h||"").replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/\/.*$/,"");
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)};
+const infBy=id=>S.inf.find(i=>i.id===id);
+
+/* --- métricas --- */
+const UMB={er:[.06,.03],cpm:[5000,15000],pct:[.5,.2]};
+function stats(c){
+  const t={};MET.forEach(([k])=>t[k]=0);(c.videos||[]).forEach(v=>MET.forEach(([k])=>t[k]+=num(v[k])));
+  t.inter=t.likes+t.comentarios+t.compartidos+t.guardados;const m=num(c.monto),inf=infBy(c.inf),seg=num(inf?.seguidores);
+  t.monto=m;t.nv=(c.videos||[]).length;t.er=t.alcance?t.inter/t.alcance:null;t.cpm=t.alcance?m/t.alcance*1000:null;
+  t.cpv=t.vistas?m/t.vistas:null;t.cpi=t.inter?m/t.inter:null;t.pct=t.alcance&&seg?t.alcance/seg:null;t.nota=nota(t);return t}
+function nota(t){if(!t.alcance)return null;let p=0;
+  if(t.er!=null)p+=t.er>=UMB.er[0]?2:t.er>=UMB.er[1]?1:0;
+  if(t.cpm!=null)p+=t.monto===0?2:t.cpm<=UMB.cpm[0]?2:t.cpm<=UMB.cpm[1]?1:0;
+  if(t.pct!=null)p+=t.pct>=UMB.pct[0]?2:t.pct>=UMB.pct[1]?1:0;else p+=1;
+  return p>=5?{t:"Excelente",c:"s-ex",p}:p>=3?{t:"Bueno",c:"s-bu",p}:{t:"Bajo",c:"s-ba",p}}
+function agg(list){const t={monto:0,alcance:0,vistas:0,inter:0,clics:0,nv:0,seg:0};
+  list.forEach(c=>{const s=stats(c);t.monto+=s.monto;t.alcance+=s.alcance;t.vistas+=s.vistas;t.inter+=s.inter;t.clics+=s.clics;t.nv+=s.nv});
+  const mm=list.filter(c=>stats(c).alcance).reduce((a,c)=>a+num(c.monto),0);
+  t.er=t.alcance?t.inter/t.alcance:null;t.cpm=t.alcance?mm/t.alcance*1000:null;return t}
+const pill=n=>n?`<span class="pill ${n.c}">${n.t} · ${n.p}/6</span>`:`<span class="pill">Sin métricas</span>`;
+
+/* --- almacenamiento --- */
+async function save(coll,obj){
+  if(!db){const a=coll==="influencers"?S.inf:S.col,i=a.findIndex(x=>x.id===obj.id);i<0?a.push(obj):a[i]=obj;render();return}
+  const{id,...body}=obj;await db.collection(coll).doc(id).set(JSON.parse(JSON.stringify(body)))}
+async function remove(coll,id){
+  if(!db){const k=coll==="influencers"?"inf":"col";S[k]=S[k].filter(x=>x.id!==id);render();return}
+  await db.collection(coll).doc(id).delete()}
+function fail(e){console.error(e);toast(e?.code==="quota_exceeded"?"La base de datos está llena: borra registros antiguos.":e?.code==="invalid_argument"?"No tienes permiso para guardar cambios aquí.":"No se pudo guardar. Intenta de nuevo.")}
+
+/* --- vistas --- */
+function view(){const v=(location.hash||"#panel").slice(1);const ok=["panel","influencers","colaboraciones"].includes(v)?v:"panel";
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===ok));
+  document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!=="v-"+ok);return ok}
+function render(){const v=view();if(v==="panel")rPanel();if(v==="influencers")rInf();if(v==="colaboraciones")rCol()}
+
+function rPanel(){
+  const el=$("#v-panel");
+  if(!S.inf.length&&!S.col.length){el.innerHTML=`<div class="empty"><h2>Aún no hay colaboraciones</h2><p>Registra a la primera influencer y su canje. Cuando publique, pega el enlace del video y las cifras de su panel de estadísticas: el alcance, el costo por mil y la nota se calculan solos.</p><div class="acts" style="justify-content:center"><button class="btn" data-a="newInf">+ Influencer</button><button class="btn pri" data-a="newCol">+ Colaboración</button></div></div>`;return}
+  const t=agg(S.col),act=S.col.filter(c=>c.estado!=="Cerrada").length;
+  const porMarca=MARCAS.map(m=>{const l=S.col.filter(c=>c.marca===m);return{m,n:l.length,...agg(l)}}).filter(x=>x.n).sort((a,b)=>b.alcance-a.alcance);
+  const maxA=Math.max(1,...porMarca.map(x=>x.alcance));
+  const rank=S.inf.map(i=>{const l=S.col.filter(c=>c.inf===i.id);const a=agg(l);const ns=l.map(c=>stats(c).nota).filter(Boolean);
+    const p=ns.length?Math.round(ns.reduce((s,n)=>s+n.p,0)/ns.length):null;return{i,a,n:l.length,nota:p==null?null:nota0(p)}})
+    .filter(r=>r.n).sort((a,b)=>(b.nota?.p??-1)-(a.nota?.p??-1)||b.a.alcance-a.a.alcance).slice(0,10);
+  const pend=S.col.filter(c=>!(c.videos||[]).length||!stats(c).alcance||!c.oc).slice(0,8);
+  el.innerHTML=`<h2>Rendimiento general</h2>
+  <div class="kpis">
+   <div class="kpi"><span>Invertido en canjes</span><b>${fC(t.monto)}</b></div>
+   <div class="kpi"><span>Alcance total</span><b>${fK(t.alcance)}</b></div>
+   <div class="kpi"><span>Costo por mil alcanzados</span><b>${fC(t.cpm)}</b></div>
+   <div class="kpi"><span>Engagement promedio</span><b>${fP(t.er)}</b></div>
+   <div class="kpi"><span>Colaboraciones activas</span><b>${act} <small style="font-size:18px;color:var(--muted)">de ${S.col.length}</small></b></div>
+   <div class="kpi"><span>Videos medidos</span><b>${t.nv}</b></div>
+  </div>
+  <div class="grid2"><div>
+   <h3>Alcance por marca</h3><p class="note">Barra: alcance total. Derecha: inversión y costo por mil.</p>
+   <div class="bars">${porMarca.map(x=>`<div class="bar"><span>${esc(x.m)}</span><span class="t"><i style="width:${(x.alcance/maxA*100).toFixed(1)}%"></i></span><span class="v">${fK(x.alcance)} · ${fC(x.monto)} · CPM ${fC(x.cpm)}</span></div>`).join("")||'<p class="note">Sin datos todavía.</p>'}</div>
+  </div><div>
+   <h3>Ranking de influencers</h3>
+   <table class="stack"><thead><tr><th>Influencer</th><th class="n">Alcance</th><th class="n">ER</th><th>Nota</th></tr></thead><tbody>
+   ${rank.map(r=>`<tr class="click" tabindex="0" data-inf="${esc(r.i.id)}"><td>${esc(r.i.nombre)}<span class="sub">@${esc(ig(r.i.instagram))}</span></td><td class="n">${fK(r.a.alcance)}</td><td class="n">${fP(r.a.er)}</td><td>${pill(r.nota)}</td></tr>`).join("")}
+   </tbody></table>
+  </div></div>
+  ${pend.length?`<h3 style="margin-top:30px">Pendientes</h3><table class="stack"><thead><tr><th>Influencer</th><th>Marca</th><th>Falta</th></tr></thead><tbody>${pend.map(c=>{const f=[];if(!c.oc)f.push("OC Skualo");if(!(c.videos||[]).length)f.push("enlace del video");else if(!stats(c).alcance)f.push("métricas");return`<tr class="click" tabindex="0" data-col="${esc(c.id)}"><td>${esc(infBy(c.inf)?.nombre||"—")}</td><td>${esc(c.marca)}</td><td>${f.join(", ")}</td></tr>`}).join("")}</tbody></table>`:""}
+  <details style="margin-top:28px"><summary class="note">Cómo se calcula la nota (0 a 6 puntos)</summary><p class="note">Engagement = (me gusta + comentarios + compartidos + guardados) ÷ alcance: 2 pts desde ${fP(UMB.er[0])}, 1 pt desde ${fP(UMB.er[1])}. Costo por mil alcanzados = monto del canje ÷ alcance × 1.000: 2 pts hasta ${fC(UMB.cpm[0])}, 1 pt hasta ${fC(UMB.cpm[1])}. Alcance sobre seguidores: 2 pts desde ${fP(UMB.pct[0])}, 1 pt desde ${fP(UMB.pct[1])} (1 pt neutro si no hay seguidores cargados). 5–6 Excelente, 3–4 Bueno, 0–2 Bajo.</p></details>`}
+const nota0=p=>p>=5?{t:"Excelente",c:"s-ex",p}:p>=3?{t:"Bueno",c:"s-bu",p}:{t:"Bajo",c:"s-ba",p};
+
+let qInf="";
+function rInf(){const el=$("#v-influencers");
+  const l=S.inf.filter(i=>(i.nombre+" "+i.instagram+" "+(i.correo||"")).toLowerCase().includes(qInf.toLowerCase())).sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  el.innerHTML=`<h2>Influencers</h2><div class="filters"><input id="qInf" type="search" placeholder="Buscar por nombre, @ o correo" value="${esc(qInf)}"><button class="btn" data-a="csvInf">Exportar CSV</button></div>
+  ${l.length?`<table class="stack"><thead><tr><th>Nombre</th><th>Contacto</th><th class="n">Seguidores</th><th class="n">Colab.</th><th class="n">Invertido</th><th class="n">Alcance</th></tr></thead><tbody>
+  ${l.map(i=>{const c=S.col.filter(x=>x.inf===i.id),a=agg(c);return`<tr class="click" tabindex="0" data-inf="${esc(i.id)}"><td>${esc(i.nombre)}<span class="sub">@${esc(ig(i.instagram))}</span></td><td>${esc(i.correo||"—")}<span class="sub">${esc(i.telefono||"")}</span></td><td class="n">${fK(num(i.seguidores)||null)}</td><td class="n">${c.length}</td><td class="n">${fC(a.monto)}</td><td class="n">${fK(a.alcance)}</td></tr>`}).join("")}</tbody></table>`:`<div class="empty">${S.inf.length?"Ninguna coincide con la búsqueda.":"Todavía no hay influencers registradas."}</div>`}`;
+  const q=$("#qInf");q.oninput=()=>{qInf=q.value;const p=q.selectionStart;rInf();const n=$("#qInf");n.focus();n.setSelectionRange(p,p)}}
+
+const fC_={q:"",marca:"",estado:""};
+function rCol(){const el=$("#v-colaboraciones");
+  const l=S.col.filter(c=>(!fC_.marca||c.marca===fC_.marca)&&(!fC_.estado||c.estado===fC_.estado)&&((infBy(c.inf)?.nombre||"")+" "+(c.oc||"")+" "+(c.productos||"")).toLowerCase().includes(fC_.q.toLowerCase())).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||""));
+  const a=agg(l);
+  el.innerHTML=`<h2>Colaboraciones</h2><div class="filters"><input id="qCol" type="search" placeholder="Buscar influencer, OC o producto" value="${esc(fC_.q)}">
+  <select id="fM"><option value="">Todas las marcas</option>${MARCAS.map(m=>`<option ${m===fC_.marca?"selected":""}>${esc(m)}</option>`).join("")}</select>
+  <select id="fE"><option value="">Todos los estados</option>${ESTADOS.map(m=>`<option ${m===fC_.estado?"selected":""}>${esc(m)}</option>`).join("")}</select>
+  <button class="btn" data-a="csvCol">Exportar CSV</button></div>
+  <p class="note">${l.length} colaboraciones · ${fC(a.monto)} en canjes · ${fK(a.alcance)} de alcance · CPM ${fC(a.cpm)}</p>
+  ${l.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Influencer</th><th>Marca</th><th>OC Skualo</th><th class="n">Canje</th><th class="n">Videos</th><th class="n">Alcance</th><th class="n">CPM</th><th>Nota</th></tr></thead><tbody>
+  ${l.map(c=>{const s=stats(c),i=infBy(c.inf);return`<tr class="click" tabindex="0" data-col="${esc(c.id)}"><td style="white-space:nowrap">${fD(c.fecha)}<span class="sub">${esc(c.estado)}</span></td><td>${esc(i?.nombre||"—")}<span class="sub">@${esc(ig(i?.instagram))}</span></td><td>${esc(c.marca)}</td><td>${esc(c.oc||"—")}${c.ocFile?'<span class="sub">PDF adjunto</span>':""}</td><td class="n">${fC(s.monto)}</td><td class="n">${s.nv}</td><td class="n">${fK(s.alcance||null)}</td><td class="n">${fC(s.cpm)}</td><td>${pill(s.nota)}</td></tr>`}).join("")}</tbody></table>`:`<div class="empty">${S.col.length?"Ninguna coincide con los filtros.":"Todavía no hay colaboraciones."}</div>`}`;
+  const q=$("#qCol");q.oninput=()=>{fC_.q=q.value;const p=q.selectionStart;rCol();const n=$("#qCol");n.focus();n.setSelectionRange(p,p)};
+  $("#fM").onchange=e=>{fC_.marca=e.target.value;rCol()};$("#fE").onchange=e=>{fC_.estado=e.target.value;rCol()}}
+
+/* --- diálogos --- */
+function open(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+const fld=(k,l,v,t="text",x="")=>`<label ${x}>${l}<input name="${k}" type="${t}" value="${esc(v??"")}" ${t==="number"?'inputmode="numeric" min="0"':""}></label>`;
+
+function infForm(i){i=i||{id:uid(),nombre:"",instagram:""};
+  open(`<form id="fInf"><div class="dh"><h2>${i.nombre?"Editar influencer":"Nueva influencer"}</h2><button type="button" class="btn ghost sm" data-a="close">Cerrar</button></div>
+  <div class="db form">${fld("nombre","Nombre completo *",i.nombre)}${fld("instagram","Instagram (@usuario) *",i.instagram)}${fld("seguidores","Seguidores",i.seguidores,"number")}
+  ${fld("tiktok","TikTok (opcional)",i.tiktok)}${fld("correo","Correo",i.correo,"email")}${fld("telefono","Teléfono",i.telefono,"tel")}
+  ${fld("direccion","Dirección de despacho",i.direccion,"text",'class="full"')}${fld("comuna","Comuna / ciudad",i.comuna)}${fld("rut","RUT (para la OC)",i.rut)}
+  <label class="full">Notas<textarea name="notas">${esc(i.notas)}</textarea></label></div>
+  <div class="df"><span>${S.inf.some(x=>x.id===i.id)?`<button type="button" class="btn del" data-a="delInf" data-id="${esc(i.id)}">Eliminar</button>`:""}</span><button class="btn pri">Guardar</button></div></form>`);
+  $("#fInf").onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+    if(!f.nombre.trim()||!f.instagram.trim())return toast("Nombre e Instagram son obligatorios.");
+    f.instagram=ig(f.instagram);f.seguidores=num(f.seguidores)||"";try{await save("influencers",{...i,...f});dlg.close();toast("Influencer guardada")}catch(er){fail(er)}}}
+
+function infDetail(id){const i=infBy(id);if(!i)return;const l=S.col.filter(c=>c.inf===id).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")),a=agg(l);
+  const igu=ig(i.instagram);
+  open(`<div class="dh"><div><h2>${esc(i.nombre)}</h2><a href="https://www.instagram.com/${encodeURIComponent(igu)}/">@${esc(igu)}</a></div><div class="acts"><button class="btn sm" data-a="editInf" data-id="${esc(id)}">Editar</button><button class="btn ghost sm" data-a="close">Cerrar</button></div></div>
+  <div class="db"><div class="info"><div><span>Correo</span>${esc(i.correo||"—")}</div><div><span>Teléfono</span>${esc(i.telefono||"—")}</div><div><span>Dirección</span>${esc([i.direccion,i.comuna].filter(Boolean).join(", ")||"—")}</div><div><span>Seguidores</span>${fN(num(i.seguidores)||null)}</div>${i.rut?`<div><span>RUT</span>${esc(i.rut)}</div>`:""}${i.tiktok?`<div><span>TikTok</span>${esc(i.tiktok)}</div>`:""}${i.notas?`<div style="grid-column:1/-1"><span>Notas</span>${esc(i.notas)}</div>`:""}</div>
+  <div class="mini"><div>Invertido<b>${fC(a.monto)}</b></div><div>Alcance<b>${fK(a.alcance)}</b></div><div>Vistas<b>${fK(a.vistas)}</b></div><div>Engagement<b>${fP(a.er)}</b></div><div>CPM<b>${fC(a.cpm)}</b></div></div>
+  <div class="vhead" style="margin-top:18px"><h3>Colaboraciones (${l.length})</h3><button class="btn pri sm" data-a="newColFor" data-id="${esc(id)}">+ Colaboración</button></div>
+  ${l.length?`<table class="stack"><thead><tr><th>Fecha</th><th>Marca</th><th>OC</th><th class="n">Canje</th><th class="n">Alcance</th><th>Nota</th></tr></thead><tbody>${l.map(c=>{const s=stats(c);return`<tr class="click" tabindex="0" data-col="${esc(c.id)}"><td>${fD(c.fecha)}</td><td>${esc(c.marca)}</td><td>${esc(c.oc||"—")}</td><td class="n">${fC(s.monto)}</td><td class="n">${fK(s.alcance||null)}</td><td>${pill(s.nota)}</td></tr>`}).join("")}</tbody></table>`:'<p class="note">Sin colaboraciones todavía.</p>'}</div>`)}
+
+function colForm(c,infId){
+  draft=c?JSON.parse(JSON.stringify(c)):{id:uid(),inf:infId||"",marca:MARCAS[0],fecha:hoy(),monto:"",estado:"Acordada",oc:"",videos:[]};
+  const isNew=!S.col.some(x=>x.id===draft.id);
+  open(`<form id="fCol"><div class="dh"><h2>${isNew?"Nueva colaboración":"Colaboración"}</h2><button type="button" class="btn ghost sm" data-a="close">Cerrar</button></div>
+  <div class="db"><div class="form">
+   <label>Influencer *<select name="inf"><option value="">Elegir…</option>${S.inf.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre)).map(i=>`<option value="${esc(i.id)}" ${i.id===draft.inf?"selected":""}>${esc(i.nombre)} · @${esc(ig(i.instagram))}</option>`).join("")}</select></label>
+   <label>Marca *<select name="marca">${MARCAS.map(m=>`<option ${m===draft.marca?"selected":""}>${esc(m)}</option>`).join("")}</select></label>
+   ${fld("fecha","Fecha del acuerdo",draft.fecha,"date")}
+   ${fld("monto","Monto del canje (CLP) *",draft.monto,"number")}
+   <label>Estado<select name="estado">${ESTADOS.map(m=>`<option ${m===draft.estado?"selected":""}>${esc(m)}</option>`).join("")}</select></label>
+   ${fld("codigo","Código de descuento",draft.codigo)}
+   <label class="full">Productos enviados<textarea name="productos" placeholder="Ej.: 1 Whey Gold 2 lb, 1 Creatina 300 g">${esc(draft.productos)}</textarea></label>
+  </div>
+  <h3 style="margin-top:22px">Orden de compra Skualo</h3>
+  <div class="form" style="margin-top:10px">${fld("oc","N° de OC",draft.oc)}${fld("ocUrl","Enlace al pedido en Skualo (opcional)",draft.ocUrl,"url")}
+   <label>Archivo de la OC (PDF o imagen)<input type="file" id="ocFile" accept="application/pdf,image/*"></label>
+   <div id="ocBox" style="align-self:end">${ocLink(draft)}</div></div>
+  <div class="vhead" style="margin-top:22px"><h3>Videos de la colaboración</h3><button type="button" class="btn sm" data-a="addVid">+ Agregar video</button></div>
+  <p class="note">Pega el enlace del Reel, Story o TikTok y copia las cifras desde las estadísticas de la publicación (pídele a la influencer una captura a los 7 días). Puedes adjuntar esa captura como respaldo.</p>
+  <div id="vids"></div>
+  <label style="margin-top:16px">Notas<textarea name="notas">${esc(draft.notas)}</textarea></label>
+  <div id="sum"></div></div>
+  <div class="df"><span>${isNew?"":`<button type="button" class="btn del" data-a="delCol" data-id="${esc(draft.id)}">Eliminar</button>`}</span><button class="btn pri">Guardar</button></div></form>`);
+  rVids();
+  $("#fCol").oninput=e=>{const n=e.target;if(n.dataset.vi!=null){draft.videos[+n.dataset.vi][n.dataset.k]=n.value;rSum()}else if(n.name&&n.type!=="file"){draft[n.name]=n.value;rSum()}};
+  $("#fCol").onchange=e=>{const n=e.target;if(n.name==="inf"||n.name==="marca"||n.name==="estado"){draft[n.name]=n.value;rSum()}};
+  $("#ocFile").onchange=async e=>{const r=await up(e.target);if(r){draft.ocFile=r;$("#ocBox").innerHTML=ocLink(draft)}};
+  $("#fCol").onsubmit=async e=>{e.preventDefault();
+    if(!draft.inf)return toast("Elige la influencer.");if(!num(draft.monto)&&draft.monto!=="0")return toast("Ingresa el monto del canje.");
+    draft.monto=num(draft.monto);draft.videos.forEach(v=>MET.forEach(([k])=>{if(v[k]!==""&&v[k]!=null)v[k]=num(v[k])}));
+    try{await save("colabs",draft);dlg.close();toast("Colaboración guardada")}catch(er){fail(er)}}}
+const ocLink=d=>d.ocFile?`<a href="/_blob/${encodeURIComponent(d.ocFile.id)}" target="_blank" rel="noopener">Ver OC: ${esc(d.ocFile.nombre)}</a>`:(safeUrl(d.ocUrl)?`<a href="${esc(safeUrl(d.ocUrl))}">Abrir pedido en Skualo</a>`:'<span class="note">Sin archivo adjunto</span>');
+async function up(inp){const f=inp.files?.[0];if(!f)return null;
+  if(!assets){toast("Para adjuntar archivos necesitas permiso de Editor en esta página.");inp.value="";return null}
+  if(f.size>20*1024*1024){toast("El archivo supera 20 MB.");inp.value="";return null}
+  toast("Subiendo "+f.name+"…");try{const r=await assets.upload(f);toast("Archivo adjunto");return{id:r.id,nombre:f.name}}catch(e){console.error(e);toast("No se pudo subir el archivo.");return null}}
+
+function rVids(){const box=$("#vids");if(!box)return;
+  box.innerHTML=draft.videos.length?draft.videos.map((v,i)=>{const u=safeUrl(v.url);return`<div class="vid"><div class="vhead"><strong>Video ${i+1}${u?` · <a href="${esc(u)}" target="_blank" rel="noopener">abrir publicación</a>`:""}</strong><button type="button" class="btn sm del" data-a="delVid" data-i="${i}">Quitar</button></div>
+  <div class="form"><label style="grid-column:1/-1">Enlace del video<input data-vi="${i}" data-k="url" type="url" placeholder="https://www.instagram.com/reel/…" value="${esc(v.url)}"></label>
+  <label>Formato<select data-vi="${i}" data-k="formato">${FORMATOS.map(f=>`<option ${f===v.formato?"selected":""}>${f}</option>`).join("")}</select></label>
+  <label>Publicado el<input data-vi="${i}" data-k="fecha" type="date" value="${esc(v.fecha)}"></label>
+  ${MET.map(([k,l])=>`<label>${l}<input data-vi="${i}" data-k="${k}" type="number" inputmode="numeric" min="0" value="${esc(v[k])}"></label>`).join("")}
+  <label style="grid-column:1/-1">Captura de estadísticas<input type="file" accept="image/*,application/pdf" data-cap="${i}"></label>
+  ${v.captura?`<div style="grid-column:1/-1"><a href="/_blob/${encodeURIComponent(v.captura.id)}" target="_blank" rel="noopener">Ver captura: ${esc(v.captura.nombre)}</a></div>`:""}</div></div>`}).join(""):'<div class="empty">Aún sin videos. Agrega uno cuando la influencer publique.</div>';
+  box.querySelectorAll("select[data-vi]").forEach(s=>s.onchange=()=>{draft.videos[+s.dataset.vi].formato=s.value});
+  box.querySelectorAll("input[data-cap]").forEach(inp=>inp.onchange=async()=>{const r=await up(inp);if(r){draft.videos[+inp.dataset.cap].captura=r;rVids()}});
+  rSum()}
+function rSum(){const el=$("#sum");if(!el)return;const s=stats({...draft,monto:num(draft.monto),videos:draft.videos});
+  el.innerHTML=`<h3 style="margin-top:22px">Resultado de la colaboración ${pill(s.nota)}</h3><div class="mini">
+  <div>Alcance<b>${fN(s.alcance)}</b></div><div>Vistas<b>${fN(s.vistas)}</b></div><div>Interacciones<b>${fN(s.inter)}</b></div><div>Engagement<b>${fP(s.er)}</b></div>
+  <div>Costo por mil<b>${fC(s.cpm)}</b></div><div>Costo por vista<b>${s.cpv==null?"—":"$"+s.cpv.toLocaleString("es-CL",{maximumFractionDigits:1})}</b></div><div>Alcance / seguidores<b>${fP(s.pct)}</b></div><div>Clics<b>${fN(s.clics)}</b></div></div>`}
+
+function confirmDel(txt,fn){open(`<div class="dh"><h2>¿Eliminar?</h2></div><div class="db"><p>${esc(txt)}</p></div><div class="df"><button class="btn" data-a="close">Cancelar</button><button class="btn pri" id="okDel">Eliminar</button></div>`);
+  $("#okDel").onclick=async()=>{try{await fn();dlg.close();toast("Eliminado")}catch(e){fail(e)}}}
+
+/* --- CSV --- */
+const csv=rows=>rows.map(r=>r.map(v=>{const s=String(v??"");return/[",;\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(";")).join("\n");
+async function bajar(nombre,txt){
+  if(downloads){try{await downloads.save({filename:nombre,data:new Blob(["﻿"+txt],{type:"text/csv"})});return}catch(e){console.error(e)}}
+  try{await navigator.clipboard.writeText(txt);toast("CSV copiado al portapapeles: pégalo en Excel.")}catch{toast("No se pudo exportar.")}}
+function csvCol(){const r=[["Fecha","Influencer","Instagram","Marca","Estado","OC Skualo","Monto canje","Productos","Código","N° videos","Enlaces","Vistas","Alcance","Interacciones","Clics","Engagement %","CPM","Nota"]];
+  S.col.forEach(c=>{const s=stats(c),i=infBy(c.inf);r.push([c.fecha,i?.nombre,"@"+ig(i?.instagram),c.marca,c.estado,c.oc,s.monto,c.productos,c.codigo,s.nv,(c.videos||[]).map(v=>v.url).filter(Boolean).join(" "),s.vistas,s.alcance,s.inter,s.clics,s.er==null?"":(s.er*100).toFixed(2),s.cpm==null?"":Math.round(s.cpm),s.nota?.t||""])});
+  bajar("colaboraciones-influencers.csv",csv(r))}
+function csvInf(){const r=[["Nombre","Instagram","Seguidores","Correo","Teléfono","Dirección","Comuna","RUT","Colaboraciones","Invertido","Alcance"]];
+  S.inf.forEach(i=>{const l=S.col.filter(c=>c.inf===i.id),a=agg(l);r.push([i.nombre,"@"+ig(i.instagram),i.seguidores,i.correo,i.telefono,i.direccion,i.comuna,i.rut,l.length,a.monto,a.alcance])});
+  bajar("influencers.csv",csv(r))}
+
+/* --- eventos --- */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-a],[data-inf],[data-col]");if(!t)return;const a=t.dataset.a;
+  if(!a&&t.dataset.col){const c=S.col.find(x=>x.id===t.dataset.col);if(c)colForm(c);return}
+  if(!a&&t.dataset.inf){infDetail(t.dataset.inf);return}
+  if(a==="close")dlg.close();if(a==="newInf")infForm();if(a==="newCol")colForm();
+  if(a==="editInf")infForm(infBy(t.dataset.id));if(a==="newColFor")colForm(null,t.dataset.id);
+  if(a==="addVid"){draft.videos.push({url:"",formato:"Reel",fecha:hoy()});rVids();$("#vids .vid:last-child input")?.focus()}
+  if(a==="delVid"){draft.videos.splice(+t.dataset.i,1);rVids()}
+  if(a==="delInf"){const id=t.dataset.id,n=S.col.filter(c=>c.inf===id).length;if(n)return toast(`Tiene ${n} colaboraciones: elimínalas primero.`);confirmDel("Se eliminará la ficha de esta influencer.",()=>remove("influencers",id))}
+  if(a==="delCol"){const id=t.dataset.id;confirmDel("Se eliminará la colaboración con todos sus videos y métricas.",()=>remove("colabs",id))}
+  if(a==="csvCol")csvCol();if(a==="csvInf")csvInf()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("tr[tabindex]"))e.target.click()});
+$("#bInf").onclick=()=>infForm();$("#bCol").onclick=()=>{if(!S.inf.length){toast("Primero registra a la influencer.");infForm()}else colForm()};
+window.addEventListener("hashchange",render);
+render();
+
+/* --- conexión --- */
+const st=$("#status");
+const tm=setTimeout(()=>{if(!live){st.hidden=false;st.textContent=db?"La base de datos aún no responde; los datos pueden no estar al día.":"Sin conexión a la base de datos compartida: lo que registres ahora no quedará guardado."}},10000);
+(async()=>{
+  try{downloads=await window.claude?.use("downloads")}catch{}
+  try{assets=await window.claude?.use("assets")}catch{}
+  try{db=await window.claude?.use("db")}catch{db=null}
+  if(!db){clearTimeout(tm);st.hidden=false;st.textContent="Sin conexión a la base de datos compartida: lo que registres ahora no quedará guardado.";return}
+  const sub=(coll,key)=>db.collection(coll).onSnapshot(s=>{S[key]=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){live=true;clearTimeout(tm);st.hidden=true}render();
+    if(dlg.open&&draft==null){} },e=>{console.error(e);clearTimeout(tm);st.hidden=false;st.textContent="Se perdió la conexión con la base de datos. Recarga la página."});
+  sub("influencers","inf");sub("colabs","col");
+})();
+}
+</script>
+</body>
+</html>
